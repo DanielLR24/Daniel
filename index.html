@@ -1,260 +1,708 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Daniël — Portfolio</title>
-<link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daniël le Roux - Software Engineer Portfolio">
+    <title>Daniël le Roux | Software Engineer</title>
 
-<style>
-/* ---------- GLOBAL ---------- */
-body{
-  margin:0;
-  font-family:Inter, system-ui, sans-serif;
-  color:#fff;
-  background: radial-gradient(1200px 600px at 10% 10%, rgba(81,35,141,0.55), transparent 8%),
-              radial-gradient(900px 500px at 90% 90%, rgba(0,176,255,0.18), transparent 12%),
-              linear-gradient(180deg,#0b0325 0%, #071226 100%);
-  min-height:100vh;
-  padding:110px 24px 60px;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-section {max-width:1100px;margin:auto;padding:40px 20px;}
+    <style>
+        /* GLOBAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* ---------- NAV ---------- */
-.tech-nav {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 18px;
-  padding: 12px 20px;
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(0,255,128,0.7);
-  border-radius: 12px;
-  backdrop-filter: blur(8px);
-  z-index: 1000;
-  transition: top 0.3s;
-}
-.tech-nav a {
-  color: #0f0;
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.2s;
-  position: relative;
-}
-.tech-nav a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg,#0f0,#0ff);
-  transition: width 0.2s;
-}
-.tech-nav a:hover::after {width: 100%;}
-.tech-nav a:hover {color: #0f0; text-shadow: 0 0 8px #0f0, 0 0 16px #0ff;}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* ---------- HERO CARD ---------- */
-.card{
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius:16px;
-  padding:40px;
-  backdrop-filter: blur(10px) saturate(130%);
-  max-width:700px;
-  text-align:center;
-  margin:auto;
-}
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0d14;
+            color: #f5f5f7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
 
-.name{font-weight:700;font-size:34px;margin-bottom:6px}
-.role{font-size:18px;opacity:0.9;margin-bottom:16px}
-.bio{font-size:15px;line-height:1.6;color:rgba(255,255,255,0.85);margin-bottom:24px}
+        body::before {
+            content: "";
+            position: fixed;
+            top: -250px;
+            left: -200px;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(34,197,94,0.12), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
 
-.btns a{
-  display:inline-block;
-  margin:6px 12px;
-  padding:10px 18px;
-  border-radius:12px;
-  border:1px solid rgba(0,255,128,0.7);
-  color:#0f0;
-  text-decoration:none;
-  font-weight:600;
-  transition:0.2s;
-}
-.btns a:hover{
-  background:rgba(0,255,128,0.15);
-  box-shadow:0 0 12px #0f0, 0 0 24px #0ff;
-}
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -300px;
+            right: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(34,197,94,0.07), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
 
-/* ---------- DIVIDERS ---------- */
-.divider {
-  width: 160px;
-  height: 3px;
-  margin:40px auto;
-  background: linear-gradient(90deg,#0ff,#0f0,#0ff);
-  border-radius: 4px;
-  box-shadow:0 0 12px #0ff;
-}
+        a {
+            color: inherit;
+        }
 
-/* ---------- STATS ---------- */
-.stats {
-  display:flex;
-  justify-content:center;
-  gap:50px;
-  text-align:center;
-  flex-wrap:wrap;
-}
-.stat {
-  padding:20px 30px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.15);
-  border-radius:16px;
-  width:150px;
-  backdrop-filter:blur(6px);
-}
-.stat .num {
-  font-size:32px;
-  font-weight:700;
-  color:#0ff;
-}
-.stat .label {
-  font-size:14px;
-  opacity:0.8;
-}
+        /* NAVIGATION */
+        .tech-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1050px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 24px;
+            background: rgba(18,21,32,0.90);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            backdrop-filter: blur(18px);
+            z-index: 1000;
+            transition: top 0.3s ease;
+        }
 
-/* ---------- SKILLS ---------- */
-.skills-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
-  gap:20px;
-}
-.skill-box {
-  padding:18px;
-  border-radius:14px;
-  background:rgba(255,255,255,0.03);
-  border:1px solid rgba(0,255,128,0.3);
-  text-align:center;
-  font-weight:600;
-  color:#0f0;
-  box-shadow:0 0 8px rgba(0,255,128,0.2);
-}
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #fff;
+            text-decoration: none;
+        }
 
-/* ---------- PROJECT PREVIEW ---------- */
-.projects {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:30px;
-}
-.project {
-  padding:20px;
-  border-radius:16px;
-  background:rgba(255,255,255,0.03);
-  border:1px solid rgba(255,255,255,0.1);
-  backdrop-filter:blur(6px);
-  transition:0.3s;
-}
-.project:hover {
-  transform:translateY(-4px);
-  box-shadow:0 0 12px #0f0;
-}
-.project h3 {color:#0ff;margin-bottom:10px}
-.project p {font-size:14px;opacity:0.8;line-height:1.5;}
-</style>
+        .nav-logo span {
+            color: #22c55e;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: #a4a8b5;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: #4ade80;
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #858b9b;
+            font-size: 14px;
+        }
+
+        .accent {
+            color: #22c55e;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 130px;
+            padding-bottom: 90px;
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 30px;
+            color: #c1c5d0;
+            font-size: 12px;
+            margin-bottom: 28px;
+        }
+
+        .availability-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px rgba(34,197,94,0.5);
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -4px;
+            margin-bottom: 15px;
+        }
+
+        .hero-role {
+            font-size: clamp(18px, 3vw, 25px);
+            color: #4ade80;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .hero-description {
+            color: #a5a9b7;
+            max-width: 620px;
+            margin: 0 auto 32px;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .btn-primary {
+            background: #16a34a;
+            color: white;
+            border: 1px solid #16a34a;
+        }
+
+        .btn-primary:hover {
+            background: #22c55e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(34,197,94,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.13);
+            color: #e1e3ea;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(34,197,94,0.08);
+            border-color: rgba(34,197,94,0.4);
+            transform: translateY(-3px);
+        }
+
+        /* DIVIDER */
+        .divider {
+            max-width: 1050px;
+            height: 1px;
+            margin: 0 auto;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 30px 20px;
+            background: #121621;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .stat:hover {
+            border-color: rgba(34,197,94,0.4);
+            transform: translateY(-4px);
+        }
+
+        .stat .num {
+            font-size: 34px;
+            font-weight: 800;
+            color: #4ade80;
+            margin-bottom: 5px;
+        }
+
+        .stat .label {
+            font-size: 12px;
+            color: #9298a8;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .skill-box {
+            padding: 22px 15px;
+            background: #121621;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill-box:hover {
+            border-color: rgba(34,197,94,0.45);
+            background: #171d25;
+            transform: translateY(-4px);
+        }
+
+        .skill-icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .skill-box h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e7e8ed;
+        }
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project {
+            background: #121621;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            border-color: rgba(34,197,94,0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .project-top {
+            height: 160px;
+            background: linear-gradient(135deg, #153323, #172b32);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .project:nth-child(2) .project-top {
+            background: linear-gradient(135deg, #153b35, #172b32);
+        }
+
+        .project-content {
+            padding: 24px;
+        }
+
+        .project h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #f0eff7;
+        }
+
+        .project p {
+            font-size: 13px;
+            color: #9298a8;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tags span {
+            font-size: 10px;
+            color: #86efac;
+            background: rgba(34,197,94,0.09);
+            border: 1px solid rgba(34,197,94,0.16);
+            border-radius: 5px;
+            padding: 5px 9px;
+        }
+
+        .view-all {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #777e8e;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        footer span {
+            color: #4ade80;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 750px) {
+            .tech-nav {
+                padding: 14px 18px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .nav-logo {
+                font-size: 15px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .tech-nav {
+                flex-direction: column;
+                gap: 12px;
+                top: 10px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .hero {
+                min-height: 580px;
+                padding-top: 145px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 50px 18px;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAV -->
-<nav class="tech-nav" id="navbar">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="cv.html">CV</a>
-  <a href="skills.html">Skills</a>
-  <a href="projects.html">Projects</a>
-  <a href="contact.html">Contact</a>
-</nav>
+    <!-- NAVIGATION -->
+    <nav class="tech-nav" id="navbar">
+        <a href="index.html" class="nav-logo">D<span>.</span>LR</a>
 
-<!-- HERO -->
-<section>
-  <div class="card">
-    <div class="name">Daniël le Roux</div>
-    <div class="role">Software Engineer</div>
-    <p class="bio">Welcome to my portfolio! Dive into my skills, experience, projects and everything I build. I'm passionate about creating clean, powerful and visually engaging technology.</p>
-    <div class="btns">
-      <a href="about.html">About Me</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </div>
-</section>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="cv.html">CV</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
 
-<div class="divider"></div>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
 
-<!-- STATS -->
-<section>
-  <div class="stats">
-    <div class="stat">
-      <div class="num">2+</div>
-      <div class="label">Years Experience</div>
-    </div>
-    <div class="stat">
-      <div class="num">5</div>
-      <div class="label">Projects Built</div>
-    </div>
-    <div class="stat">
-      <div class="num">8+</div>
-      <div class="label">Skills Learned</div>
-    </div>
-  </div>
-</section>
+            <div class="availability">
+                <span class="availability-dot"></span>
+                Software Engineer | Portfolio
+            </div>
 
-<div class="divider"></div>
+            <h1>Daniël le Roux</h1>
 
-<!-- SKILLS GRID -->
-<section>
-  <h2 style="text-align:center;margin-bottom:30px">Core Expertise</h2>
-  <div class="skills-grid">
-    <div class="skill-box">HTML & CSS</div>
-    <div class="skill-box">Java</div>
-    <div class="skill-box">Swing UI</div>
-    <div class="skill-box">Git & Version Control</div>
-    <div class="skill-box">Responsive Design</div>
-    <div class="skill-box">UI/UX Basics</div>
-    <div class="skill-box">C#</div>
-    <div class="skill-box">SQL</div>
-  </div>
-</section>
+            <div class="hero-role">
+                Software Engineer
+            </div>
 
-<div class="divider"></div>
+            <p class="hero-description">
+                I'm a software engineer interested in building applications,
+                working with databases and exploring different areas of technology.
+                I enjoy taking ideas and turning them into practical solutions
+                while continuously improving my development skills.
+            </p>
 
-<!-- PROJECT PREVIEW -->
-<section>
-  <h2 style="text-align:center;margin-bottom:30px">Featured Projects</h2>
-  <div class="projects">
-    <div class="project">
-      <h3>InsulinVibes Website</h3>
-      <p>A full awareness platform for Type 1 Diabetes.</p>
-    </div>
-    <div class="project">
-      <h3>Music Store Java App</h3>
-      <p>A desktop application for music inventory management, built with Java Swing.</p>
-    </div>
-  </div>
-</section>
+            <div class="hero-buttons">
+                <a href="projects.html" class="btn btn-primary">
+                    Explore My Projects →
+                </a>
 
-<script>
-let prevScrollPos = window.pageYOffset;
-const navbar = document.getElementById("navbar");
-window.onscroll = function() {
-  let currentScrollPos = window.pageYOffset;
-  navbar.style.top = (prevScrollPos > currentScrollPos) ? "20px" : "-80px";
-  prevScrollPos = currentScrollPos;
-};
-</script>
+                <a href="contact.html" class="btn btn-secondary">
+                    Get In Touch
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- STATISTICS -->
+    <section>
+        <div class="stats">
+
+            <div class="stat">
+                <div class="num">2+</div>
+                <div class="label">Years Experience</div>
+            </div>
+
+            <div class="stat">
+                <div class="num">5</div>
+                <div class="label">Projects Built</div>
+            </div>
+
+            <div class="stat">
+                <div class="num">8+</div>
+                <div class="label">Technical Skills</div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SKILLS -->
+    <section>
+
+        <div class="section-heading">
+            <h2>Technical <span class="accent">Skills</span></h2>
+            <p>Technologies and tools I work with.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-box">
+                <div class="skill-icon">🌐</div>
+                <h3>HTML & CSS</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">☕</div>
+                <h3>Java</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">🖥️</div>
+                <h3>Java Swing</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">🔧</div>
+                <h3>Git & Version Control</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">📱</div>
+                <h3>Responsive Design</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">🎨</div>
+                <h3>UI/UX Design</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">💻</div>
+                <h3>C#</h3>
+            </div>
+
+            <div class="skill-box">
+                <div class="skill-icon">🗄️</div>
+                <h3>SQL & Databases</h3>
+            </div>
+
+        </div>
+
+        <div class="view-all">
+            <a href="skills.html" class="btn btn-secondary">
+                View All Skills →
+            </a>
+        </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PROJECTS -->
+    <section>
+
+        <div class="section-heading">
+            <h2>Featured <span class="accent">Projects</span></h2>
+            <p>A few examples of what I've been working on.</p>
+        </div>
+
+        <div class="projects">
+
+            <div class="project">
+
+                <div class="project-top">
+                    💻
+                </div>
+
+                <div class="project-content">
+                    <h3>InsulinVibes Website</h3>
+
+                    <p>
+                        An awareness platform focused on Type 1 Diabetes,
+                        providing information and resources through a
+                        user-friendly website.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Web Design</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="project">
+
+                <div class="project-top">
+                    🎵
+                </div>
+
+                <div class="project-content">
+                    <h3>Music Store Java App</h3>
+
+                    <p>
+                        A desktop application built with Java Swing
+                        for managing music inventory and providing
+                        a simple graphical user interface.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Java</span>
+                        <span>Swing</span>
+                        <span>GUI Development</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="view-all">
+            <a href="projects.html" class="btn btn-primary">
+                View All Projects →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Designed & Developed by <span>Daniël le Roux</span></p>
+        <p style="margin-top: 6px;">© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- NAVIGATION SCROLL -->
+    <script>
+        let prevScrollPos = window.pageYOffset;
+        const navbar = document.getElementById("navbar");
+
+        window.addEventListener("scroll", function () {
+            let currentScrollPos = window.pageYOffset;
+
+            if (currentScrollPos < 10 || prevScrollPos > currentScrollPos) {
+                navbar.style.top = window.innerWidth <= 520 ? "10px" : "20px";
+            } else {
+                navbar.style.top = "-120px";
+            }
+
+            prevScrollPos = currentScrollPos;
+        });
+    </script>
 
 </body>
 </html>

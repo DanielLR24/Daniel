@@ -6,108 +6,252 @@
 <title>Daniël — Skills</title>
 <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
 <style>
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
   margin:0;
   font-family:Inter,system-ui,sans-serif;
   color:#fff;
-  background: radial-gradient(1200px 600px at 10% 10%, rgba(81,35,141,0.55), transparent 8%),
-              radial-gradient(900px 500px at 90% 90%, rgba(0,176,255,0.18), transparent 12%),
-              linear-gradient(180deg,#0b0325 0%, #071226 100%);
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(34,197,94,0.10), transparent 70%),
+    radial-gradient(800px 500px at 90% 90%, rgba(34,197,94,0.06), transparent 70%),
+    #0b0d14;
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:80px 24px;
+  padding:100px 24px 50px;
   position:relative;
 }
 
+/* Main Skills Card */
 .card{
-  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-  border:1px solid rgba(255,255,255,0.15);
+  background:#121621;
+  border:1px solid rgba(255,255,255,0.09);
   border-radius:16px;
-  padding:32px;
-  backdrop-filter: blur(10px) saturate(130%);
-  max-width:700px;
+  padding:35px;
+  backdrop-filter:blur(10px);
+  max-width:750px;
+  width:100%;
   text-align:left;
+  box-shadow:0 15px 45px rgba(0,0,0,0.2);
 }
 
+/* Main Heading */
 h2{
   font-weight:700;
-  font-size:24px;
-  margin-bottom:24px;
-  color:rgba(255,255,255,0.8);
+  font-size:28px;
+  margin:0 0 28px;
+  color:#fff;
 }
 
-/* Skill bars */
-.skill{margin-bottom:20px;}
-.skill-label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px;}
-.skill-bar{height:12px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(0,255,128,0.5); overflow:hidden;}
-.skill-bar-inner{height:100%;border-radius:8px;background:linear-gradient(90deg,#0f0,#0ff);width:0%;transition:width 1s;}
+h2::after{
+  content:'';
+  display:block;
+  width:45px;
+  height:3px;
+  background:#22c55e;
+  border-radius:3px;
+  margin-top:12px;
+}
 
-/* Soft skills section */
+/* Skill Bars */
+.skill{
+  margin-bottom:22px;
+}
+
+.skill-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:8px;
+  color:#e4e4e7;
+}
+
+.skill-bar{
+  height:10px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+}
+
+.skill-bar-inner{
+  height:100%;
+  border-radius:8px;
+  background:linear-gradient(90deg,#16a34a,#4ade80);
+  width:0%;
+  transition:width 1s;
+}
+
+/* Soft Skills Section */
 .soft-skills{
-  margin-top:32px;
+  margin-top:38px;
+  padding-top:25px;
+  border-top:1px solid rgba(255,255,255,0.08);
 }
+
 .soft-skills h3{
-  font-size:18px;
-  margin-bottom:12px;
-  color:rgba(255,255,255,0.75);
+  font-size:19px;
+  margin:0 0 14px;
+  color:#4ade80;
 }
+
 .soft-skills ul{
   padding-left:20px;
   margin-top:0;
-  line-height:1.6;
+  line-height:1.9;
   font-size:14px;
+  color:#a1a1aa;
 }
 
-/* Tools section */
+.soft-skills li::marker{
+  color:#22c55e;
+}
+
+/* Tools Section */
 .tools{
   margin-top:32px;
+  padding-top:25px;
+  border-top:1px solid rgba(255,255,255,0.08);
 }
+
 .tools h3{
-  font-size:18px;
-  margin-bottom:12px;
-  color:rgba(255,255,255,0.75);
+  font-size:19px;
+  margin:0 0 16px;
+  color:#4ade80;
 }
+
 .tools ul{
   display:flex;
   flex-wrap:wrap;
-  gap:12px;
+  gap:10px;
   list-style:none;
   padding-left:0;
-}
-.tools li{
-  background:rgba(0,255,128,0.1);
-  padding:6px 12px;
-  border-radius:12px;
-  font-size:14px;
-  border:1px solid rgba(0,255,128,0.5);
+  margin:0;
 }
 
-/* Techy Nav */
-.tech-nav {
-  position: fixed;
+.tools li{
+  background:rgba(34,197,94,0.08);
+  padding:8px 14px;
+  border-radius:9px;
+  font-size:13px;
+  color:#4ade80;
+  border:1px solid rgba(34,197,94,0.22);
+  transition:0.2s ease;
+}
+
+.tools li:hover{
+  background:rgba(34,197,94,0.15);
+  border-color:rgba(34,197,94,0.5);
+  transform:translateY(-2px);
+}
+
+/* Navigation */
+.tech-nav{
+  position:fixed;
   top:20px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
+  justify-content:center;
   gap:18px;
-  padding:12px 20px;
-  background: rgba(0,0,0,0.4);
-  border:1px solid rgba(0,255,128,0.7);
-  border-radius:12px;
-  backdrop-filter: blur(8px);
+  padding:13px 24px;
+  width:calc(100% - 40px);
+  max-width:1050px;
+  background:rgba(18,21,32,0.90);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px;
+  backdrop-filter:blur(12px);
   z-index:1000;
   font-family:'Inter',sans-serif;
-  transition: top 0.3s;
+  transition:top 0.3s ease;
 }
-.tech-nav a {color:#0f0; text-decoration:none; font-weight:600; transition:0.2s; position:relative;}
-.tech-nav a::after {content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:linear-gradient(90deg,#0f0,#0ff); transition: width 0.2s;}
-.tech-nav a:hover::after {width:100%;}
-.tech-nav a:hover {color:#0f0; text-shadow:0 0 8px #0f0,0 0 16px #0ff;}
+
+.tech-nav a{
+  color:#a1a1aa;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:0.2s;
+  position:relative;
+}
+
+.tech-nav a::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:#22c55e;
+  transition:width 0.2s;
+}
+
+.tech-nav a:hover::after{
+  width:100%;
+}
+
+.tech-nav a:hover{
+  color:#4ade80;
+}
+
+/* Responsive Design */
+@media(max-width:750px){
+  .tech-nav{
+    gap:12px;
+    padding:12px 14px;
+  }
+
+  .tech-nav a{
+    font-size:12px;
+  }
+
+  .card{
+    padding:28px;
+  }
+}
+
+@media(max-width:520px){
+  body{
+    padding:100px 16px 40px;
+  }
+
+  .tech-nav{
+    gap:10px;
+    overflow-x:auto;
+    justify-content:flex-start;
+  }
+
+  .tech-nav a{
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .card{
+    padding:22px 18px;
+  }
+
+  h2{
+    font-size:24px;
+  }
+
+  .skill-label{
+    font-size:13px;
+  }
+}
 </style>
 </head>
+
 <body>
 <nav class="tech-nav" id="navbar">
   <a href="index.html">Home</a>

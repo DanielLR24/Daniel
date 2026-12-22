@@ -6,115 +6,232 @@
 <title>Daniël — Projects</title>
 <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
 <style>
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
   margin:0;
   font-family:Inter,system-ui,sans-serif;
   color:#fff;
-  background: radial-gradient(1200px 600px at 10% 10%, rgba(81,35,141,0.55), transparent 8%),
-              radial-gradient(900px 500px at 90% 90%, rgba(0,176,255,0.18), transparent 12%),
-              linear-gradient(180deg,#0b0325 0%, #071226 100%);
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(34,197,94,0.10), transparent 70%),
+    radial-gradient(800px 500px at 90% 90%, rgba(34,197,94,0.06), transparent 70%),
+    #0b0d14;
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:80px 24px;
+  padding:100px 24px 50px;
   position:relative;
 }
+
+/* Main Projects Card */
 .card{
-  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-  border:1px solid rgba(255,255,255,0.15);
+  background:#121621;
+  border:1px solid rgba(255,255,255,0.09);
   border-radius:16px;
-  padding:32px;
-  backdrop-filter: blur(10px) saturate(130%);
-  max-width:800px;
+  padding:35px;
+  backdrop-filter:blur(10px);
+  max-width:850px;
+  width:100%;
   text-align:left;
-}
-h3{font-weight:700;font-size:24px;margin-bottom:16px;color:rgba(255,255,255,0.8);}
-.project{margin-bottom:20px;}
-.project h4{margin:0 0 6px 0;font-size:18px;}
-.project p{margin:0;font-size:14px;color:rgba(255,255,255,0.85);}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
-.tag{padding:4px 8px;border-radius:8px;font-size:12px;background:rgba(0,255,128,0.2); border:1px solid rgba(0,255,128,0.5); color:#0f0;}
-.btns a{
-  display:inline-block;
-  margin:6px 12px 0 0;
-  padding:8px 16px;
-  border-radius:12px;
-  border:1px solid rgba(0,255,128,0.7);
-  color:#0f0;
-  text-decoration:none;
-  font-weight:600;
-  transition:0.2s;
-}
-.btns a:hover{
-  background:rgba(0,255,128,0.15);
-  box-shadow:0 0 12px #0f0, 0 0 24px #0ff;
+  box-shadow:0 15px 45px rgba(0,0,0,0.2);
 }
 
-/* Techy Nav */
-.tech-nav {
-  position: fixed;
+/* Main Heading */
+h2{
+  font-weight:700;
+  font-size:28px;
+  margin:0 0 25px;
+  color:#fff;
+}
+
+h2::after{
+  content:'';
+  display:block;
+  width:45px;
+  height:3px;
+  background:#22c55e;
+  border-radius:3px;
+  margin-top:12px;
+}
+
+/* Project Categories */
+h3{
+  font-weight:700;
+  font-size:19px;
+  margin:30px 0 15px;
+  color:#4ade80;
+}
+
+/* Project Cards */
+.project-card{
+  background:#0f131d;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:18px;
+  width:100%;
+  color:#fff;
+  transition:0.25s ease;
+}
+
+.project-card:hover{
+  border-color:rgba(34,197,94,0.35);
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.project-card h4{
+  font-size:18px;
+  margin:0 0 12px;
+  color:#fff;
+}
+
+.project-card p{
+  font-size:14px;
+  line-height:1.7;
+  margin:7px 0;
+  color:#a1a1aa;
+}
+
+.project-card p strong{
+  color:#e4e4e7;
+}
+
+/* Project Button */
+.view-btn{
+  display:inline-block;
+  margin-top:14px;
+  padding:10px 18px;
+  background:#16a34a;
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  border-radius:9px;
+  border:1px solid #16a34a;
+  transition:0.2s ease;
+}
+
+.view-btn:hover{
+  background:#22c55e;
+  border-color:#22c55e;
+  transform:translateY(-2px);
+  box-shadow:0 5px 18px rgba(34,197,94,0.18);
+}
+
+/* Navigation */
+.tech-nav{
+  position:fixed;
   top:20px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
+  justify-content:center;
   gap:18px;
-  padding:12px 20px;
-  background: rgba(0,0,0,0.4);
-  border:1px solid rgba(0,255,128,0.7);
-  border-radius:12px;
-  backdrop-filter: blur(8px);
+  padding:13px 24px;
+  width:calc(100% - 40px);
+  max-width:1050px;
+  background:rgba(18,21,32,0.90);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px;
+  backdrop-filter:blur(12px);
   z-index:1000;
   font-family:'Inter',sans-serif;
-  transition: top 0.3s;
-}
-.tech-nav a {color:#0f0; text-decoration:none; font-weight:600; transition:0.2s; position:relative;}
-.tech-nav a::after {content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:linear-gradient(90deg,#0f0,#0ff); transition: width 0.2s;}
-.tech-nav a:hover::after {width:100%;}
-.tech-nav a:hover {color:#0f0; text-shadow:0 0 8px #0f0,0 0 16px #0ff;}
-.project-card {
-  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-  border: 1px solid rgba(0,255,128,0.7);
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 20px;
-  max-width: 600px;
-  color: #fff;
-  box-shadow: 0 0 12px rgba(0,255,128,0.2);
+  transition:top 0.3s ease;
 }
 
-.project-card h4 {
-  font-size: 18px;
-  margin-bottom: 8px;
-  color: #0f0;
+.tech-nav a{
+  color:#a1a1aa;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:0.2s;
+  position:relative;
 }
 
-.project-card p {
-  font-size: 14px;
-  margin: 4px 0;
-  color: rgba(255,255,255,0.85);
+.tech-nav a::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:#22c55e;
+  transition:width 0.2s;
 }
 
-.view-btn {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 10px 16px;
-  background: #0f0;
-  color: #000;
-  text-decoration: none;
-  font-weight: 600;
-  border-radius: 12px;
-  transition: 0.2s;
+.tech-nav a:hover::after{
+  width:100%;
 }
 
-.view-btn:hover {
-  background: linear-gradient(90deg, #0f0, #0ff);
-  color: #000;
-  box-shadow: 0 0 12px #0f0, 0 0 24px #0ff;
+.tech-nav a:hover{
+  color:#4ade80;
+}
+
+/* Responsive Design */
+@media(max-width:750px){
+  .tech-nav{
+    gap:12px;
+    padding:12px 14px;
+  }
+
+  .tech-nav a{
+    font-size:12px;
+  }
+
+  .card{
+    padding:28px;
+  }
+
+  h2{
+    font-size:25px;
+  }
+}
+
+@media(max-width:520px){
+  body{
+    padding:100px 16px 40px;
+  }
+
+  .tech-nav{
+    gap:10px;
+    overflow-x:auto;
+    justify-content:flex-start;
+  }
+
+  .tech-nav a{
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .card{
+    padding:22px 16px;
+  }
+
+  .project-card{
+    padding:19px;
+  }
+
+  h2{
+    font-size:23px;
+  }
+
+  h3{
+    font-size:17px;
+  }
 }
 </style>
 </head>
+
 <body>
 <nav class="tech-nav" id="navbar">
   <a href="index.html">Home</a>
