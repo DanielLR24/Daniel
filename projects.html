@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniël — Projects</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,sans-serif;
+  color:#fff;
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(34,197,94,0.10), transparent 70%),
+    radial-gradient(800px 500px at 90% 90%, rgba(34,197,94,0.06), transparent 70%),
+    #0b0d14;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:100px 24px 50px;
+  position:relative;
+}
+
+/* Main Projects Card */
+.card{
+  background:#121621;
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:16px;
+  padding:35px;
+  backdrop-filter:blur(10px);
+  max-width:850px;
+  width:100%;
+  text-align:left;
+  box-shadow:0 15px 45px rgba(0,0,0,0.2);
+}
+
+/* Main Heading */
+h2{
+  font-weight:700;
+  font-size:28px;
+  margin:0 0 25px;
+  color:#fff;
+}
+
+h2::after{
+  content:'';
+  display:block;
+  width:45px;
+  height:3px;
+  background:#22c55e;
+  border-radius:3px;
+  margin-top:12px;
+}
+
+/* Project Categories */
+h3{
+  font-weight:700;
+  font-size:19px;
+  margin:30px 0 15px;
+  color:#4ade80;
+}
+
+/* Project Cards */
+.project-card{
+  background:#0f131d;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:18px;
+  width:100%;
+  color:#fff;
+  transition:0.25s ease;
+}
+
+.project-card:hover{
+  border-color:rgba(34,197,94,0.35);
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.project-card h4{
+  font-size:18px;
+  margin:0 0 12px;
+  color:#fff;
+}
+
+.project-card p{
+  font-size:14px;
+  line-height:1.7;
+  margin:7px 0;
+  color:#a1a1aa;
+}
+
+.project-card p strong{
+  color:#e4e4e7;
+}
+
+/* Project Button */
+.view-btn{
+  display:inline-block;
+  margin-top:14px;
+  padding:10px 18px;
+  background:#16a34a;
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  border-radius:9px;
+  border:1px solid #16a34a;
+  transition:0.2s ease;
+}
+
+.view-btn:hover{
+  background:#22c55e;
+  border-color:#22c55e;
+  transform:translateY(-2px);
+  box-shadow:0 5px 18px rgba(34,197,94,0.18);
+}
+
+/* Navigation */
+.tech-nav{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  padding:13px 24px;
+  width:calc(100% - 40px);
+  max-width:1050px;
+  background:rgba(18,21,32,0.90);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px;
+  backdrop-filter:blur(12px);
+  z-index:1000;
+  font-family:'Inter',sans-serif;
+  transition:top 0.3s ease;
+}
+
+.tech-nav a{
+  color:#a1a1aa;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  transition:0.2s;
+  position:relative;
+}
+
+.tech-nav a::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:#22c55e;
+  transition:width 0.2s;
+}
+
+.tech-nav a:hover::after{
+  width:100%;
+}
+
+.tech-nav a:hover{
+  color:#4ade80;
+}
+
+/* Responsive Design */
+@media(max-width:750px){
+  .tech-nav{
+    gap:12px;
+    padding:12px 14px;
+  }
+
+  .tech-nav a{
+    font-size:12px;
+  }
+
+  .card{
+    padding:28px;
+  }
+
+  h2{
+    font-size:25px;
+  }
+}
+
+@media(max-width:520px){
+  body{
+    padding:100px 16px 40px;
+  }
+
+  .tech-nav{
+    gap:10px;
+    overflow-x:auto;
+    justify-content:flex-start;
+  }
+
+  .tech-nav a{
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .card{
+    padding:22px 16px;
+  }
+
+  .project-card{
+    padding:19px;
+  }
+
+  h2{
+    font-size:23px;
+  }
+
+  h3{
+    font-size:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+<nav class="tech-nav" id="navbar">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="cv.html">CV</a>
+  <a href="skills.html">Skills</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="card">
+<h2>Projects</h2>
+
+<h3>HTML, CSS and JavaScript</h3>
+<div class="project-card">
+  <div class="project-info">
+    <h4>Diabetic Website</h4>
+    <p><strong>Year:</strong> 2025</p>
+    <p>Personal website I made to spread awareness about Type 1 Diabetes and provide help to people that need it.</p>
+    <p><strong>Tech:</strong> HTML & CSS</p>
+    <a href="https://daniellr24.github.io/InsulinVibes/" target="_blank" class="view-btn">View Project</a>
+  </div>
+</div>
+
+<h3>Java</h3>
+<div class="project-card">
+  <div class="project-info">
+    <h4>Library Management System </h4>
+    <p><strong>Year:</strong> 2025</p>
+    <p>A system designed to manage the inventory of a library.</p>
+    <p><strong>Tech:</strong> Java</p>
+    <a href="FA1KM02.zip" download class="view-btn">Download Project</a>
+  </div>
+</div>
+
+<div class="project-card">
+  <div class="project-info">
+    <h4>Library System</h4>
+    <p><strong>Year:</strong> 2025</p>
+    <p>A system to view books that are available.</p>
+    <p><strong>Tech:</strong> Java</p>
+    <a href="FA2KMO2.zip" download class="view-btn">Download Project</a>
+  </div>
+</div>
+
+<div class="project-card">
+  <div class="project-info">
+    <h4>Music Store App</h4>
+    <p><strong>Year:</strong> 2025</p>
+    <p>An application created to help a music store keep track of their inventory.</p>
+    <p><strong>Tech:</strong> Java, Swing</p>
+    <a href="MusicStoreApp.zip" download class="view-btn">Download Project</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+let prevScrollPos = window.pageYOffset;
+const navbar = document.getElementById("navbar");
+window.onscroll = function() {
+  let currentScrollPos = window.pageYOffset;
+  navbar.style.top = (prevScrollPos > currentScrollPos) ? "20px" : "-80px";
+  prevScrollPos = currentScrollPos;
+};
+</script>
+</body>
+</html>
